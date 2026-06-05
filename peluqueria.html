@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.4/font/bootstrap-icons.css">
+
+  <meta name="description"
+    content="Servicios de peluquería profesional en Salón de Belleza M&G." />
+
+  <link rel="shortcut icon" href="./assets/salon-logo.jpeg" type="image/x-icon" />
+  <link rel="stylesheet" href="./css/styles.css" />
+
+  <title>Peluquería | Salón de Belleza M&G</title>
+</head>
+
+<body>
+
+<div class="page-container">
+
+<!-- ================= HEADER / MENÚ ================= -->
+<header>
+  <nav class="nav-menu">
+
+    <!-- MOBILE -->
+    <div class="nav-menu-mobile">
+      <a href="index.html"><img src="./assets/home-icon.svg" alt="HOME"></a>
+
+      <div class="mobile-button">
+        <input class="menu-checkbox" type="checkbox" id="menu-checkbox">
+        <label for="menu-checkbox" class="toggle">
+          <img class="open" src="./assets/burger-button.svg" alt="abrir menu">
+          <img class="close" src="./assets/close-button.svg" alt="cerrar menu">
+        </label>
+
+        <ul class="mobile-list">
+          <li><a href="index.html">INICIO</a></li>
+
+          <li class="mobile-dropdown">
+            <input type="checkbox" id="servicios-toggle">
+            <label for="servicios-toggle">SERVICIOS ▾</label>
+            <ul class="mobile-submenu">
+              <li><a href="manicura.html">Manicura</a></li>
+              <li><a href="pedicura.html">Pedicura</a></li>
+              <li><a href="peluqueria.html">Peluquería</a></li>
+              <li><a href="cejas.html">Cejas y pestañas</a></li>
+            </ul>
+          </li>
+
+          <li><a href="galeria.html">GALERÍA</a></li>
+          <li><a href="ayuda.html">AYUDA</a></li>
+          <li><a href="contacto.html">CONTÁCTANOS</a></li>
+          <li><a href="login.html">INICIAR SESIÓN</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- LOGO -->
+    <div class="nav-menu nav-menu__logo">
+      <a href="index.html">
+        <img src="./assets/salon-logo.jpeg" alt="logo home">
+      </a>
+      <a class="home-desk" href="index.html">HOME</a>
+    </div>
+
+    <!-- DESKTOP -->
+    <ul class="nav-menu nav-menu__ul">
+      <li><a href="index.html">INICIO</a></li>
+
+      <li class="dropdown">
+        <a href="servicios.html" class="active">SERVICIOS ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="manicura.html">Manicura</a></li>
+          <li><a href="pedicura.html">Pedicura</a></li>
+          <li><a href="peluqueria.html">Peluquería</a></li>
+          <li><a href="cejas.html">Cejas y pestañas</a></li>
+        </ul>
+      </li>
+
+      <li><a href="galeria.html">GALERÍA</a></li>
+      <li><a href="ayuda.html">AYUDA</a></li>
+      <li><a href="contacto.html">CONTÁCTANOS</a></li>
+
+      <li class="login-link">
+        <a href="login.html">
+          <i class="bi bi-person-circle"></i> Iniciar sesión
+        </a>
+      </li>
+    </ul>
+
+  </nav>
+</header>
+
+<!-- ================= PELUQUERÍA ================= -->
+<main class="services-section">
+
+  <section class="container py-5">
+    <h2 class="section-title">Peluquería</h2>
+
+    <div class="row justify-content-center g-4">
+
+      <!-- CARD 1 -->
+      <div class="col-12 col-md-6 col-lg-4">
+        <article class="service-card">
+          <img src="./assets/peluqueria/peluqueria-color-corte.webp"  alt="Corte de cabello">
+          <div class="service-content">
+            <h3>Corte de Cabello</h3>
+
+            <div class="price-box">
+              <div class="price-row"><span>Dama</span><strong>$250</strong></div>
+              <div class="price-row"><span>Niña</span><strong>$150</strong></div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="col-12 col-md-6 col-lg-4">
+        <article class="service-card">
+<img src="./assets/peluqueria/peluqueria-nano-plastia.jpg" alt="Peinado profesional">
+
+
+          <div class="service-content">
+            <h3>Peinados</h3>
+
+            <div class="price-box">
+              <div class="price-row"><span>Peinado sencillo</span><strong>$300</strong></div>
+              <div class="price-row"><span>Peinado elaborado</span><strong>$450</strong></div>
+              <div class="price-row"><span>Evento especial</span><strong>$600</strong></div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="col-12 col-md-6 col-lg-4">
+        <article class="service-card">
+          <img src="./assets/peluqueria/peluqueria-balayage.jpg" alt="Coloración de cabello">
+
+          <div class="service-content">
+            <h3>Coloración</h3>
+
+            <div class="price-box">
+              <div class="price-row"><span>Tinte completo</span><strong>$800</strong></div>
+              <div class="price-row"><span>Mechas / luces</span><strong>$1000</strong></div>
+              <div class="price-row"><span>Balayage</span><strong>$1400</strong></div>
+            </div>
+
+            <div class="extras">
+              <p>Extras</p>
+              <div class="price-row">
+                <span>Tratamiento hidratante</span>
+                <strong>$200</strong>
+              </div>
+            </div>
+
+          </div>
+        </article>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

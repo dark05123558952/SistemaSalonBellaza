@@ -1,0 +1,1841 @@
+/* =====AJUSTE GLOBAL DEL SITIO===== */
+body{
+  background:#ffffff;
+}
+
+.page-container{
+  max-width:1700px;
+  margin:auto;
+  padding:0 0.5rem;
+}
+
+/* =====ANIMACIONES===== */
+@keyframes carrousel-1 {
+  from {
+    background-image: url(../assets/clientes-4.jpg);
+    background-size: cover;
+    background-position: center center;
+  }
+  to {
+    background-image: url(../assets/clientes-4b.jpg);
+    background-size: cover;
+    background-position: center center;
+  }
+}
+@keyframes carrousel-2 {
+  from {
+    background-image: url(../assets/clientes-5.jpg);
+    background-size: cover;
+    background-position: center center;
+  }
+  to {
+    background-image: url(../assets/clientes-5b.jpg);
+    background-size: cover;
+    background-position: center center;
+  }
+}
+
+/* =====BASE======== */
+.overflow-0 {
+  overflow-x: hidden;
+  overflow-y: hidden;
+  border-radius: 10%;
+}
+.overflow-hiden {
+  overflow-x: hidden;
+  overflow-y: hidden;
+}
+.active {
+  color: #d94f7c !important;
+  font-weight: bold;
+}
+.bg-gray {
+  background-color: #e4e4e4;
+}
+
+html {
+  box-sizing: border-box;
+  font-family: "Montserrat", sans-serif;
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+*,
+*::after,
+*::before {
+  box-sizing: inherit;
+}
+body {
+  margin: 0;
+  overflow-x: hidden;
+  color: #fff;
+}
+ul,
+ol {
+  list-style-type: none;
+  padding: 0;
+}
+a {
+  color: #5a2a3c;
+  text-decoration: none;
+}
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ====HEADER DESKTOP===== */
+header {
+  background: linear-gradient(90deg, #f2a6b3, #f8c6d0);
+  height: 4rem;
+  position: sticky;
+  top: 0;
+  width: 100%;
+  z-index: 999;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+header .nav-menu {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+}
+
+header .nav-menu__logo {
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  gap: 0.5rem;
+}
+
+header .nav-menu__logo img {
+  width: 45px;
+  height: 45px;
+  background: white;
+  padding: 4px;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+}
+
+header .nav-menu__ul {
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  width: 100%;
+  margin: 0;
+}
+
+header .nav-menu__ul li a {
+  padding-left: 1vw;
+  padding-right: 1vw;
+  transition: all 0.2s ease-in-out;
+  font-weight: 500;
+  color: #5a2a3c;
+}
+
+header .nav-menu__ul li a:hover {
+  color: #d94f7c;
+}
+
+/* =====SUBMENU DESKTOP======== */
+.nav-menu__ul li {
+  position: relative;
+}
+
+.nav-menu__ul .dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: #f8c6d0;
+  padding: 0;
+  margin: 0;
+  min-width: 190px;
+  display: none;
+  flex-direction: column;
+  border-radius: 0 0 12px 12px;
+  z-index: 9999;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.nav-menu__ul .dropdown-menu li {
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid #f2a6b3;
+}
+
+.nav-menu__ul .dropdown-menu li:last-child {
+  border-bottom: none;
+}
+
+.nav-menu__ul .dropdown-menu li a {
+  color: #5a2a3c;
+  display: block;
+}
+
+.nav-menu__ul .dropdown-menu li a:hover {
+  color: #d94f7c;
+}
+
+.nav-menu__ul li.dropdown:hover > .dropdown-menu {
+  display: flex;
+}
+
+/* =========MENU MOVIL========= */
+.nav-menu-mobile {
+  display: none;
+}
+
+.mobile-button {
+  position: relative;
+}
+
+.menu-checkbox {
+  display: none;
+}
+
+.toggle img {
+  width: 28px;
+  cursor: pointer;
+}
+
+.toggle .close {
+  display: none;
+}
+
+/* Lista móvil */
+.mobile-list {
+  position: fixed;
+  bottom: 4rem;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(180deg, #f8c6d0, #f2a6b3);
+  padding: 2rem 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+
+  clip-path: polygon(0 100%,100% 100%,100% 100%,0 100%);
+  transition: clip-path 0.3s ease-in-out;
+  z-index: 9999;
+}
+
+/* Abrir menú */
+.menu-checkbox:checked ~ .mobile-list {
+  clip-path: polygon(0 0,100% 0,100% 100%,0 100%);
+}
+
+/* Cambiar iconos */
+.menu-checkbox:checked ~ .toggle .open {
+  display: none;
+}
+.menu-checkbox:checked ~ .toggle .close {
+  display: block;
+}
+
+/* ====SUBMENU MOVIL SERVICIOS========= */
+.mobile-dropdown input {
+  display: none;
+}
+
+.mobile-dropdown label {
+  cursor: pointer;
+  font-weight: bold;
+  color: #5a2a3c;
+}
+
+.mobile-submenu {
+  display: none;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-top: 0.5rem;
+  text-align: center;
+}
+
+.mobile-submenu a {
+  color: #5a2a3c;
+}
+
+.mobile-dropdown input:checked ~ .mobile-submenu {
+  display: flex;
+}
+
+/* ======RESPONSIVE============ */
+
+@media screen and (max-width: 850px) {
+
+  header {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 9999;
+  }
+
+  .nav-menu__logo,
+  .nav-menu__ul {
+    display: none !important;
+    visibility: hidden;
+  }
+
+  .nav-menu-mobile {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 0 1rem;
+  }
+
+  .mobile-list {
+    top: 0;
+    bottom: 4rem;
+    height: calc(100vh - 4rem);
+    padding-top: 4rem;
+  }
+
+  .dropdown-menu {
+    display: none !important;
+  }
+}
+
+/* ===== GALERIA======= */
+
+.galeria-contenedor {
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.titulo-galeria {
+  font-size: 2.5rem;
+  color: #d94f7c;
+  margin-bottom: 2rem;
+  font-weight: bold;
+}
+
+.galeria-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(250px,1fr));
+  gap: 1.5rem;
+}
+
+.galeria-grid figure {
+  overflow: hidden;
+  border-radius: 15px;
+  cursor: pointer;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+}
+
+.galeria-grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .4s ease;
+}
+
+.galeria-grid figure:hover img {
+  transform: scale(1.1);
+}
+
+/* LIGHTBOX */
+.lightbox {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.85);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 99999;
+}
+
+.lightbox img {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 12px;
+}
+
+.cerrar {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  color: white;
+  font-size: 3rem;
+  cursor: pointer;
+}
+
+/* ===== CONTACTO======== */
+.contacto-container{
+  max-width: 920px;
+  margin: auto;
+  padding: 0 1rem;
+}
+
+/* TITULO */
+.titulo-contacto{
+  text-align:center;
+  color:#e75480;
+  font-size:1.85rem;
+  font-weight:bold;
+  margin-top:1.2rem;
+  margin-bottom:.8rem;
+}
+
+/* LOGO */
+.contacto-logo-box{
+  text-align:center;
+  margin:.4rem 0 1.2rem;
+}
+
+.contacto-logo-box img{
+  width:85px;
+}
+
+/* ===TOP INFO ======= */
+.contacto-top{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1.2rem;
+  font-size:0.83rem;
+  align-items:stretch;
+}
+
+/* CAJAS */
+.contacto-info,
+.contacto-horario{
+  background:#fff0f5;
+  padding:1rem;
+  border-radius:14px;
+  color:#5a2a3c;
+  box-shadow:0 3px 6px rgba(0,0,0,0.05);
+  line-height:1.5;
+}
+
+/* TEXTO CONTACTO */
+.contacto-info{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.contacto-info p{
+  margin:0.15rem 0;
+  color:#5a2a3c;
+  font-weight:500;
+  font-size:0.85rem;
+}
+
+.contacto-info strong{
+  color:#e75480;
+}
+
+/* ===TABLA HORARIO==== */
+.tabla-horario{
+  width:100%;
+  border-collapse:collapse;
+  text-align:center;
+  font-size:0.78rem;
+}
+
+.tabla-horario th{
+  background:#f2a6b3;
+  color:#5a2a3c;
+  padding:5px;
+  font-weight:bold;
+  white-space:nowrap;
+}
+
+.tabla-horario td{
+  padding:5px;
+  border:1px solid #f2a6b3;
+  color:#5a2a3c;
+  background:#fde6ec;
+  white-space:nowrap;
+}
+
+/* Ajuste contenedor tabla */
+.contacto-horario{
+  max-width:100%;
+  overflow-x:auto;
+}
+
+/* ====FORM + MAPA==== */
+.contacto-bottom{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1.5rem;
+  margin-top:2rem;
+  font-size:0.83rem;
+}
+
+.contacto-formulario{
+  background:#fff5f8;
+  padding:1.3rem;
+  border-radius:16px;
+  box-shadow:0 3px 6px rgba(0,0,0,0.05);
+}
+
+.contacto-formulario h3{
+  text-align:center;
+  color:#e75480;
+  margin-bottom:1.1rem;
+  font-size:1.15rem;
+}
+
+.contacto-formulario input,
+.contacto-formulario textarea{
+  width:100%;
+  padding:8px;
+  margin-bottom:.8rem;
+  border-radius:9px;
+  border:1px solid #ccc;
+  font-size:0.85rem;
+}
+
+.contacto-formulario textarea{
+  height:95px;
+  resize:none;
+}
+
+/* BOTONES */
+.botones-form{
+  display:flex;
+  gap:.8rem;
+}
+
+.botones-form button{
+  flex:1;
+  background:#e75480;
+  color:white;
+  border:none;
+  padding:7px;
+  border-radius:16px;
+  font-weight:bold;
+  font-size:0.85rem;
+  transition:.3s;
+}
+
+.botones-form button:hover{
+  background:#d6426c;
+}
+
+/* MENSAJE */
+#mensaje-form{
+  margin-top:.8rem;
+  text-align:center;
+  font-weight:bold;
+  font-size:0.85rem;
+}
+
+/* =====MAPA===== */
+.contacto-mapa iframe{
+  width:100%;
+  height:100%;
+  min-height:260px;
+  border-radius:16px;
+  border:none;
+  box-shadow:0 3px 6px rgba(0,0,0,0.05);
+}
+
+/* =====RESPONSIVE======== */
+@media(max-width:900px){
+  .contacto-top,
+  .contacto-bottom{
+    grid-template-columns:1fr;
+    text-align:center;
+  }
+
+  .contacto-mapa iframe{
+    min-height:220px;
+  }
+}
+/* ====== SECCIÓN AYUDA ====== */
+
+.ayuda-container{
+  max-width:1000px;
+  margin:auto;
+  padding:3rem 1.5rem;
+  text-align:center;
+}
+
+.titulo-ayuda{
+  font-size:2.3rem;
+  color:#e75480;
+  font-weight:900;
+  margin-bottom:.3rem;
+}
+
+.subtitulo-ayuda{
+  color:#5a2a3c;
+  font-size:1rem;
+  margin-bottom:2.5rem;
+}
+
+/* GRID */
+.ayuda-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:1.6rem;
+}
+
+/* TARJETAS */
+.ayuda-card{
+  background:#fff0f5;
+  padding:1.6rem 1.3rem;
+  border-radius:20px;
+  box-shadow:0 6px 12px rgba(0,0,0,0.05);
+  transition:0.3s ease;
+}
+
+.ayuda-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 10px 18px rgba(0,0,0,0.08);
+}
+
+/* ICONOS */
+.ayuda-card i{
+  font-size:2.4rem;
+  color:#e75480;
+  margin-bottom:.6rem;
+}
+
+/* TITULOS */
+.ayuda-card h3{
+  font-size:1.05rem;
+  color:#5a2a3c;
+  font-weight:700;
+  margin-bottom:.5rem;
+}
+
+/* TEXTO */
+.ayuda-card p{
+  font-size:.88rem;
+  color:#5a2a3c;
+  line-height:1.5;
+}
+
+/* BLOQUE FINAL */
+.ayuda-extra{
+  margin-top:3rem;
+}
+
+.ayuda-extra h2{
+  color:#e75480;
+  font-size:1.45rem;
+  font-weight:800;
+}
+
+.ayuda-extra p{
+  color:#5a2a3c;
+  margin-bottom:1rem;
+}
+
+/* BOTÓN */
+.btn-ayuda{
+  display:inline-block;
+  background:#e75480;
+  color:#fff;
+  padding:.65rem 1.6rem;
+  border-radius:25px;
+  font-weight:bold;
+  text-decoration:none;
+  transition:.3s ease;
+}
+
+.btn-ayuda:hover{
+  background:#d6426c;
+  color:#fff;
+}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .titulo-ayuda{
+    font-size:1.9rem;
+  }
+
+  .subtitulo-ayuda{
+    font-size:.9rem;
+  }
+}
+/* ===== CORRECCIÓN VISUAL AYUDA ===== */
+.ayuda-container,
+.ayuda-container * {
+  color:#5a2a3c;
+}
+
+/* ================== HERO ================== */
+.hero{
+  height:80vh;
+  background:url("../assets/hero.jpg") center center / cover no-repeat;
+  position:relative;
+}
+
+.hero-overlay{
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.45);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:1rem;
+}
+
+.hero-overlay h1{
+  color:white;
+  font-size:3rem;
+  font-weight:900;
+}
+
+.hero-overlay p{
+  color:white;
+  font-size:1.2rem;
+  margin:1rem 0;
+}
+
+.btn-hero{
+  background:#e75480;
+  color:white;
+  padding:.7rem 2rem;
+  border-radius:30px;
+  font-weight:bold;
+  transition:.3s;
+}
+
+.btn-hero:hover{
+  background:#d6426c;
+  color:white;
+}
+
+/* ================== ABOUT ================== */
+.about{
+  padding:4rem 2rem;
+}
+
+.about-content{
+  max-width:1100px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:2rem;
+  align-items:center;
+}
+
+.about-text h2{
+  color:#e75480;
+  font-weight:900;
+  margin-bottom:1rem;
+}
+
+.about-text p{
+  color:#5a2a3c;
+  line-height:1.7;
+  margin-bottom:.8rem;
+}
+
+.about-image img{
+  width:100%;
+  border-radius:20px;
+  box-shadow:0 6px 12px rgba(0,0,0,0.15);
+}
+
+/* ================== TEAM ================== */
+.team{
+  padding:4rem 2rem;
+  text-align:center;
+  background:#fff0f5;
+}
+
+.team h2{
+  color:#e75480;
+  font-weight:900;
+  margin-bottom:2.5rem;
+}
+
+.team-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:2rem;
+  max-width:1100px;
+  margin:auto;
+}
+
+.team-card{
+  background:white;
+  padding:1.5rem 1.2rem 2rem;
+  border-radius:24px;
+  box-shadow:0 6px 12px rgba(0,0,0,0.08);
+  transition:.3s;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  height:100%;
+}
+
+.team-card:hover{
+  transform:translateY(-6px);
+}
+
+/* CONTENEDOR DE IMAGEN */
+.team-card img{
+  width:180px;
+  height:260px;
+  object-fit:cover;
+  object-position:center top;
+  border-radius:110px;
+  margin-bottom:1rem;
+  box-shadow:0 8px 14px rgba(0,0,0,0.18);
+}
+
+/* NOMBRE */
+.team-card h3{
+  margin-top:.3rem;
+  color:#e75480;
+  font-weight:700;
+  font-size:1.05rem;
+}
+
+/* CARGO */
+.team-card p{
+  color:#5a2a3c;
+  font-size:.9rem;
+  margin:0;
+}
+/* RESPONSIVE */
+@media(max-width:600px){
+  .team-card img{
+    width:160px;
+    height:230px;
+  }
+}
+
+/* ===== HERO CARRUSEL ===== */
+.hero-carousel{
+  position:relative;
+  height:80vh;
+  overflow:hidden;
+}
+
+.carousel-slide{
+  position:absolute;
+  inset:0;
+  background-size:cover;
+  background-position:center;
+  opacity:0;
+  transition:opacity 1s ease;
+}
+
+.carousel-slide.active{
+  opacity:1;
+}
+
+/* Overlay carrusel */
+.hero-overlay{
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.45);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:1rem;
+  z-index:5;
+}
+
+.hero-overlay h1{
+  color:white;
+  font-size:3rem;
+  font-weight:900;
+}
+
+.hero-overlay p{
+  color:white;
+  font-size:1.2rem;
+  margin:1rem 0;
+}
+
+/* Botón */
+.btn-hero{
+  background:#e75480;
+  color:white;
+  padding:.7rem 2rem;
+  border-radius:30px;
+  font-weight:bold;
+  transition:.3s;
+}
+
+.btn-hero:hover{
+  background:#d6426c;
+  color:white;
+}
+/* ================= DOBLE IMAGEN ABOUT (PROPORCIONAL) ================= */
+
+.about .about-image-box{
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  margin: auto;
+  padding-bottom: 35px;
+}
+
+.about .about-img-main{
+  width: 100%;
+  height: 360px;              /* controla la altura */
+  object-fit: cover;         /* recorta sin deformar */
+  border-radius: 20px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+.about .about-img-small{
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 35%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 15px;
+  border: 4px solid white;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+  background: white;
+}
+
+/* RESPONSIVE */
+@media(max-width:850px){
+  .about .about-img-main{
+    height: 260px;
+  }
+
+  .about .about-img-small{
+    width: 45%;
+    height: 100px;
+    bottom: -10px;
+    right: -10px;
+  }
+}
+/* ================= SERVICIOS (CORRECCIÓN VISUAL) ================= */
+
+.services-section {
+  background: #fafafa;
+  padding: 4rem 0;
+}
+
+/* Título */
+.services-section .section-title {
+  color: #e75480;
+  font-weight: 900;
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+/* Tarjeta */
+.services-section .service-card {
+  background: #ffffff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+  height: 100%;
+}
+
+/* Imagen */
+.services-section .service-card img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+}
+
+/* Contenido */
+.services-section .service-content {
+  padding: 1.4rem;
+  color: #5a2a3c; /* 🔥 CLAVE */
+}
+
+/* Título servicio */
+.services-section .service-content h3 {
+  color: #5a2a3c;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+/* Caja de precios */
+.services-section .price-box {
+  border-top: 1px solid #f2a6b3;
+  padding-top: 0.8rem;
+}
+
+/* Fila precio */
+.services-section .price-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  padding: 0.35rem 0;
+  color: #5a2a3c; /* 🔥 */
+}
+
+/* Precio */
+.services-section .price-row strong {
+  color: #e75480;
+  font-weight: 700;
+}
+
+/* Extras */
+.services-section .extras {
+  margin-top: 0.8rem;
+  padding-top: 0.6rem;
+  border-top: 1px dashed #f2a6b3;
+}
+
+.services-section .extras p {
+  margin: 0;
+  font-weight: 600;
+  color: #5a2a3c;
+}
+
+.services-section .extras span {
+  color: #5a2a3c;
+  font-size: 0.85rem;
+}
+
+.services-section .extras strong {
+  float: right;
+  color: #e75480;
+}
+
+/* ================= HEADER SUPERIOR ================= */
+
+.container > .d-flex.justify-content-between {
+  background: #ffffff;
+  padding: 0.9rem 1.4rem;
+  border-radius: 18px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  margin-bottom: 2rem;
+  align-items: center;
+}
+
+/* ===== TÍTULO ===== */
+.section-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #e75480;
+  margin: 0;
+}
+
+/* ===== BLOQUE USUARIO ===== */
+.header-user {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  background: #fdf1f5;
+  padding: 0.45rem 0.9rem;
+  border-radius: 14px;
+  border: 1px solid #f2a6b3;
+}
+
+/* Texto bienvenida */
+.header-user small {
+  font-size: 0.8rem;
+  color: #5a2a3c;
+  white-space: nowrap;
+}
+
+.header-user strong {
+  color: #e75480;
+  font-weight: 700;
+}
+
+/* ===== BOTÓN VER MIS CITAS ===== */
+.btn-mis-citas {
+  border-radius: 16px;
+  padding: 4px 14px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: #ffffff;
+  border: 1.8px solid #e75480;
+  color: #e75480;
+  transition: all 0.25s ease;
+}
+
+.btn-mis-citas:hover {
+  background: #e75480;
+  color: #ffffff;
+}
+
+/* ===== BOTÓN CERRAR SESIÓN ===== */
+.btn-cerrar {
+  border-radius: 16px;
+  padding: 4px 14px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: transparent;
+  border: 1.8px solid #dc3545;
+  color: #dc3545;
+  transition: all 0.25s ease;
+}
+
+.btn-cerrar:hover {
+  background: #dc3545;
+  color: #ffffff;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .container > .d-flex.justify-content-between {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.8rem;
+  }
+
+  .header-user {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+}
+
+
+/* ================= PANEL ADMINISTRADOR ================= */
+
+body {
+  background: #f4f6f9;
+  font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Contenedor principal */
+.container {
+  max-width: 1100px;
+}
+
+/* Título principal */
+h2 {
+  font-weight: 800;
+  color: #2c2c2c;
+  margin-bottom: 2rem;
+}
+
+/* ===== TARJETAS ===== */
+.card {
+  border: none;
+  border-radius: 18px;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(0,0,0,0.12);
+}
+
+.card-body {
+  padding: 1.6rem 1.8rem;
+}
+
+/* Títulos de tarjetas */
+.card-body h5 {
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+/* Texto */
+.card-body p {
+  font-size: 0.9rem;
+  color: #6c757d;
+  margin-bottom: 1.4rem;
+}
+
+/* Botones dentro de cards */
+.card-body .btn {
+  border-radius: 18px;
+  padding: 6px 18px;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+/* ===== BOTÓN CERRAR SESIÓN ===== */
+.btn-danger {
+  margin-top: 2.8rem;
+  border-radius: 18px;
+  padding: 7px 24px;
+  font-weight: 600;
+  box-shadow: 0 6px 14px rgba(220,53,69,0.25);
+  transition: all 0.3s ease;
+}
+
+.btn-danger:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(220,53,69,0.35);
+}
+
+/* ===== ESPACIADO ===== */
+.row.g-4 {
+  margin-top: 0.5rem;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  h2 {
+    text-align: center;
+  }
+
+  .btn-danger {
+    width: 100%;
+  }
+}
+/* ================= AGENDA CITA – BLOQUE PROFESIONAL FINAL ================= */
+
+/* CONTENEDOR */
+.form-cita-container{
+  max-width:520px;
+  background:#c9f3e2;
+  padding:1.6rem;
+  border-radius:22px;
+  box-shadow:0 8px 20px rgba(0,0,0,.12);
+}
+
+/* ===== TÍTULO SERVICIOS ===== */
+.form-cita-container h5,
+.form-cita-container .titulo-servicios{
+  color:#e75480 !important;
+  font-weight:800;
+}
+
+/* ===== FILAS DOBLES ===== */
+.fila-doble{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:.6rem;
+  margin-bottom:.6rem;
+}
+
+@media(max-width:700px){
+  .fila-doble{ grid-template-columns:1fr; }
+}
+
+/* ===== LABELS GENERALES ===== */
+.form-cita-container label{
+  font-size:.72rem;
+  font-weight:600;
+  margin-bottom:.15rem;
+  color:#e75480;
+}
+
+/* ===== INPUTS ===== */
+.form-cita-container input,
+.form-cita-container select{
+  height:34px;
+  padding:4px 10px;
+  font-size:.78rem;
+  border-radius:10px;
+  border:1px solid #ccc;
+}
+
+/* ================= SERVICIOS PRINCIPALES ================= */
+
+.form-check{
+  display:flex;
+  align-items:center;
+  gap:.3rem;
+  margin:.25rem 0;
+  line-height:1;
+}
+
+.form-check-input{
+  width:11px;
+  height:11px;
+  margin:0;
+  accent-color:#e75480;
+}
+
+.form-check-label{
+  font-size:.75rem;
+  font-weight:600;
+  color:#5a2a3c;
+  line-height:1;
+}
+
+/* ================= SUBSERVICIOS ================= */
+
+.subservicios{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  align-items:center;
+  background:#f6fffb;
+  padding:.6rem .7rem;
+  margin-top:.35rem;
+  border-radius:12px;
+  border:1px solid #d6f1e6;
+}
+
+.subservicios > label{
+  display:flex;
+  align-items:center;
+  gap:.35rem;
+  margin:0 !important;
+  line-height:1;
+  white-space:nowrap;
+  font-size:.74rem;
+  color:#e75480;
+}
+
+/* ================= MINI SERVICIOS (NO TOCAR) ================= */
+
+.mini-box{
+  grid-column:1 / -1;
+  width:100%;
+  background:#ffffff;
+  padding:.45rem .55rem;
+  margin-top:.4rem;
+  border-radius:10px;
+  border:1px dashed #f2a6b3;
+}
+
+.mini-box label{
+  display:flex;
+  align-items:center;
+  gap:.35rem;
+  font-size:.74rem;
+  margin-bottom:.15rem;
+  white-space:nowrap;
+  line-height:1.1;
+}
+
+.mini-box input{
+  width:12px;
+  height:12px;
+}
+
+.mini-box hr{
+  margin:.3rem 0;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:600px){
+  .subservicios{
+    grid-template-columns:1fr 1fr;
+  }
+}
+
+@media(max-width:420px){
+  .subservicios{
+    grid-template-columns:1fr;
+  }
+}
+
+/* ================= TOTAL (MOVIDO A LA DERECHA) ================= */
+
+/* Fuerza la fila del total a verse como cierre */
+.fila-doble:has(#total){
+  grid-template-columns:1fr auto;
+  align-items:end;
+}
+
+/* Contenedor del total */
+.fila-doble > div:has(#total){
+  justify-self:end;
+  width:220px;
+}
+
+/* Input total */
+#total{
+  height:36px;
+  text-align:center;
+  font-size:.85rem;
+  font-weight:700;
+  color:#e75480;
+  background:#fff;
+  border:2px solid #e75480;
+  border-radius:12px;
+}
+
+/* ================= BOTONES ================= */
+
+.form-cita-container .btn{
+  padding:7px;
+  font-size:.78rem;
+  border-radius:18px;
+  font-weight:600;
+}
+
+.form-cita-container .btn-success{
+  background:#e75480;
+  border:none;
+}
+
+.form-cita-container .btn-success:hover{
+  background:#d6426c;
+}
+
+/* ================= FIN AGENDA ================= */
+/* ================= PANEL CITAS ADMIN (PASTEL) ================= */
+
+.admin-panel{
+  background:#fff5f8;
+  padding:2rem 2.2rem;
+  border-radius:20px;
+  box-shadow:0 10px 28px rgba(231,84,128,0.15);
+}
+
+/* ===== HEADER ===== */
+
+.admin-panel h2{
+  font-size:1.6rem; /* ✅ CORREGIDO */
+  font-weight:800;
+  color:#e75480;
+  margin:0;
+}
+
+.admin-panel .btn-secondary{
+  background:#f2a6b3;
+  border:none;
+  color:#5a2a3c;
+  border-radius:16px;
+  padding:6px 18px;
+  font-size:.8rem;
+  font-weight:600;
+}
+
+.admin-panel .btn-secondary:hover{
+  background:#e75480;
+  color:#fff;
+}
+
+/* ===== FILTROS ===== */
+
+.admin-panel .mb-3.d-flex{
+  background:#fde6ec;
+  padding:.65rem;
+  border-radius:16px;
+  gap:.4rem;
+}
+
+.admin-panel .mb-3 .btn{
+  border-radius:14px;
+  font-size:.75rem;
+  font-weight:600;
+  padding:6px 14px;
+}
+
+/* ===== TABLA ===== */
+
+.admin-panel table{
+  background:#ffffff;
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 8px 24px rgba(0,0,0,0.05);
+  border:none;
+}
+
+/* Encabezado */
+.admin-panel thead{
+  background:#f8c6d0;
+}
+
+.admin-panel thead th{
+  font-size:.75rem;
+  font-weight:700;
+  color:#5a2a3c;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  border:none;
+  padding:.75rem;
+}
+
+/* Celdas */
+.admin-panel tbody td{
+  font-size:.82rem;
+  color:#5a2a3c;
+  padding:.7rem;
+  border-color:#fde6ec;
+  vertical-align:middle;
+}
+
+/* Hover */
+.admin-panel tbody tr:hover{
+  background:#fff0f5;
+}
+
+/* ===== CLIENTE / FECHA EN UNA SOLA LÍNEA ===== */
+
+.text-nowrap{
+  white-space:nowrap;
+}
+
+/* ===== SERVICIOS COMO LISTA ===== */
+
+.admin-panel td ul{
+  margin:0;
+  padding-left:1rem;
+}
+
+.admin-panel td ul li{
+  font-size:.78rem;
+  line-height:1.25;
+  margin-bottom:2px;
+}
+
+/* ===== BADGES ESTADO ===== */
+
+.admin-panel .badge{
+  font-size:.7rem;
+  padding:5px 12px;
+  border-radius:14px;
+  font-weight:700;
+  letter-spacing:.04em;
+}
+
+/* Estados */
+.badge.bg-warning{
+  background:#ffe69c !important;
+  color:#5a2a3c;
+}
+
+.badge.bg-success{
+  background:#3aa76d !important;
+}
+
+.badge.bg-danger{
+  background:#e05a67 !important;
+}
+
+.badge.bg-secondary{
+  background:#cfcfcf !important;
+  color:#555;
+}
+
+/* ===== ACCIONES ===== */
+
+.admin-panel td .btn{
+  border-radius:14px;
+  font-size:.72rem;
+  padding:5px 12px;
+  font-weight:600;
+}
+
+/* Aprobar */
+.admin-panel td .btn-success{
+  background:#3aa76d;
+  border:none;
+}
+
+.admin-panel td .btn-success:hover{
+  background:#2f8f5c;
+}
+
+/* Rechazar */
+.admin-panel td .btn-danger{
+  background:#e05a67;
+  border:none;
+}
+
+.admin-panel td .btn-danger:hover{
+  background:#c94b57;
+}
+
+/* Servicio realizado */
+.admin-panel td .btn-outline-success{
+  border:1px solid #3aa76d;
+  color:#3aa76d;
+  background:#e8f7ef;
+}
+
+.admin-panel td .btn-outline-success:hover{
+  background:#3aa76d;
+  color:#fff;
+}
+
+/* Texto sin acciones */
+.admin-panel td span.text-muted{
+  font-size:.75rem;
+  color:#9a9a9a !important;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media(max-width:768px){
+  .admin-panel{
+    padding:1.4rem;
+  }
+
+  .admin-panel h2{
+    font-size:1.4rem;
+  }
+
+  .admin-panel table{
+    font-size:.75rem;
+  }
+}
+/* ===== BOTÓN SERVICIO REALIZADO (AZUL) ===== */
+
+.admin-panel td .btn-outline-primary{
+  border:1px solid #4a8cff;
+  color:#4a8cff;
+  background:#eef4ff;
+}
+
+.admin-panel td .btn-outline-primary:hover{
+  background:#4a8cff;
+  color:#fff;
+}
+/* ================= MIS CITAS ================= */
+
+.titulo-citas{
+  font-size:1.6rem;
+  font-weight:800;
+  color:#e75480;
+}
+
+/* ===== PANEL ===== */
+.mis-citas-panel{
+  background:#ffffff;
+  padding:2rem;
+  border-radius:18px;
+  box-shadow:0 8px 24px rgba(0,0,0,0.06);
+}
+
+/* ===== TABLA ===== */
+.mis-citas-panel table{
+  border-radius:16px;
+  overflow:hidden;
+}
+
+/* ===== SERVICIOS COMO LISTA ===== */
+.lista-servicios{
+  margin:0;
+  padding-left:1.2rem;
+}
+
+.lista-servicios li{
+  font-size:.85rem;
+  line-height:1.35;
+  margin-bottom:2px;
+}
+
+/* ===== FECHA Y HORARIO ===== */
+.text-nowrap{
+  white-space:nowrap;
+}
+
+/* ===== BADGES ===== */
+.badge{
+  font-size:.72rem;
+  padding:6px 12px;
+  border-radius:14px;
+  font-weight:700;
+  letter-spacing:.04em;
+}
+
+/* Estados */
+.bg-warning{
+  background:#ffe69c !important;
+  color:#5a2a3c;
+}
+
+.bg-success{
+  background:#3aa76d !important;
+}
+
+.bg-danger{
+  background:#e05a67 !important;
+}
+
+.bg-secondary{
+  background:#cfcfcf !important;
+  color:#555;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  .mis-citas-panel{
+    padding:1.4rem;
+  }
+
+  .titulo-citas{
+    font-size:1.4rem;
+  }
+}
+/* ================= PANEL ADMIN USUARIOS (PRO) ================= */
+
+body{
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  background:#f4f6f9;
+  color:#1f2937;
+}
+
+/* ===== TÍTULO ===== */
+h2{
+  font-size:1.6rem;
+  font-weight:700;
+  margin-bottom:1.2rem;
+}
+
+/* ===== BOTÓN NUEVO ===== */
+.btn-success{
+  background:#2563eb;
+  border:none;
+  border-radius:8px;
+  padding:8px 16px;
+  font-size:.85rem;
+  font-weight:600;
+}
+
+.btn-success:hover{
+  background:#1d4ed8;
+}
+
+/* ===== CONTENEDOR PRINCIPAL ===== */
+.table{
+  background:#ffffff;
+  border-radius:12px;
+  overflow:hidden;
+  border:none;
+  box-shadow:0 8px 25px rgba(0,0,0,.08);
+}
+
+/* ===== CABECERA ===== */
+.table thead{
+  background:#111827;
+}
+
+.table thead th{
+  color:#e5e7eb;
+  font-size:.7rem;
+  font-weight:600;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  border:none;
+  padding:14px 16px;
+}
+
+/* ===== FILAS ===== */
+.table tbody td{
+  font-size:.85rem;
+  padding:14px 16px;
+  border-color:#e5e7eb;
+  vertical-align:middle;
+}
+
+.table tbody tr{
+  transition:.15s ease;
+}
+
+.table tbody tr:hover{
+  background:#f9fafb;
+}
+
+/* ===== COLUMNA ACCIONES ===== */
+.table td:last-child{
+  width:220px;
+}
+
+/* ===== BOTONES ===== */
+
+/* Editar */
+.btn-warning{
+  background:#facc15;
+  border:none;
+  border-radius:6px;
+  font-size:.75rem;
+  font-weight:600;
+  padding:5px 12px;
+}
+
+.btn-warning:hover{
+  background:#eab308;
+}
+
+/* Eliminar */
+.btn-danger{
+  background:#ef4444;
+  border:none;
+  border-radius:6px;
+  font-size:.75rem;
+  font-weight:600;
+  padding:5px 14px;
+  margin-left:6px;
+}
+
+.btn-danger:hover{
+  background:#dc2626;
+}
+
+/* Texto cuenta propia */
+.text-muted{
+  font-size:.75rem;
+  color:#6b7280 !important;
+}
+
+/* ===== BOTÓN VOLVER ===== */
+.btn-secondary{
+  margin-top:1.2rem;
+  background:#6b7280;
+  border:none;
+  border-radius:8px;
+  padding:7px 16px;
+  font-size:.8rem;
+  font-weight:600;
+}
+
+.btn-secondary:hover{
+  background:#4b5563;
+}
+
+/* ===== MODAL ===== */
+.modal-content{
+  border-radius:14px;
+  border:none;
+  box-shadow:0 20px 40px rgba(0,0,0,.25);
+}
+
+.modal-header{
+  background:#111827;
+  color:#ffffff;
+  border:none;
+}
+
+.modal-title{
+  font-weight:600;
+}
+
+.modal-body input,
+.modal-body select{
+  border-radius:8px;
+  font-size:.85rem;
+}
+
+.modal-footer{
+  border:none;
+}
+
+.modal-footer .btn-primary{
+  background:#2563eb;
+  border:none;
+  border-radius:8px;
+  font-size:.85rem;
+  font-weight:600;
+}
+
+.modal-footer .btn-primary:hover{
+  background:#1d4ed8;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  h2{
+    font-size:1.4rem;
+  }
+
+  .table{
+    font-size:.75rem;
+  }
+
+  .table td:last-child{
+    width:auto;
+  }
+}
+
+
+/* ====FIN======= */

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.4/font/bootstrap-icons.css">
+
+  <meta name="description"
+    content="Hola, bienvenidos a Salón de Belleza M&G. Somos un salón de estética donde realizamos manicuría, pedicura, peluquería, planchado de cejas y pestañas, y mucho más." />
+
+  <link rel="shortcut icon" href="./assets/salon-logo.jpeg" type="image/x-icon" />
+  <link rel="stylesheet" href="./css/styles.css" />
+
+  <title>Salón de Belleza M&G</title>
+</head>
+
+<body>
+<div class="page-container">
+
+<header>
+  <nav class="nav-menu">
+
+    <!-- MOBILE -->
+    <div class="nav-menu-mobile">
+      <a href="index.html"><img src="./assets/home-icon.svg" alt="HOME"></a>
+
+      <div class="mobile-button">
+        <input class="menu-checkbox" type="checkbox" id="menu-checkbox">
+
+        <label for="menu-checkbox" class="toggle">
+          <img class="open" src="./assets/burger-button.svg" alt="abrir menu">
+          <img class="close" src="./assets/close-button.svg" alt="cerrar menu">
+        </label>
+
+        <ul class="mobile-list">
+          <li><a href="index.html">INICIO</a></li>
+
+          <li class="mobile-dropdown">
+            <input type="checkbox" id="servicios-toggle">
+            <label for="servicios-toggle">SERVICIOS ▾</label>
+
+            <ul class="mobile-submenu">
+              <li><a href="manicura.html">Manicura</a></li>
+              <li><a href="pedicura.html">Pedicura</a></li>
+              <li><a href="peluqueria.html">Peluquería</a></li>
+              <li><a href="cejas.html">Cejas y pestañas</a></li>
+            </ul>
+          </li>
+
+          <li><a href="galeria.html">GALERÍA</a></li>
+          <li><a href="ayuda.html">AYUDA</a></li>
+          <li><a href="contacto.html">CONTÁCTANOS</a></li>
+          <li><a href="login.html">INICIAR SESIÓN</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- LOGO -->
+    <div class="nav-menu nav-menu__logo">
+      <a href="index.html"><img src="./assets/salon-logo.jpeg" alt="logo home"></a>
+      <a class="home-desk" href="index.html">HOME</a>
+    </div>
+
+    <!-- DESKTOP -->
+    <ul class="nav-menu nav-menu__ul">
+
+      <li><a href="index.html" class="active">INICIO</a></li>
+
+      <li class="dropdown">
+        <a href="servicios.html">SERVICIOS ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="manicura.html">Manicura</a></li>
+          <li><a href="pedicura.html">Pedicura</a></li>
+          <li><a href="peluqueria.html">Peluquería</a></li>
+          <li><a href="cejas.html">Cejas y pestañas</a></li>
+        </ul>
+      </li>
+
+      <li><a href="galeria.html">GALERÍA</a></li>
+      <li><a href="ayuda.html">AYUDA</a></li>
+      <li><a href="contacto.html">CONTÁCTANOS</a></li>
+
+      <li class="login-link">
+        <a href="login.html"><i class="bi bi-person-circle"></i> Iniciar sesión</a>
+      </li>
+
+    </ul>
+
+  </nav>
+</header>
+
+<!-- ================= CONTENIDO INICIO ================= -->
+<main id="inicio">
+
+<!-- ===== HERO CARRUSEL ===== -->
+<section class="hero-carousel">
+
+  <div class="carousel-slide active" style="background-image:url('./assets/carrusel/carr (1).jpeg')"></div>
+  <div class="carousel-slide" style="background-image:url('./assets/carrusel/carr (2).jpeg')"></div>
+  <div class="carousel-slide" style="background-image:url('./assets/carrusel/carr (3).jpeg')"></div>
+  <div class="carousel-slide" style="background-image:url('./assets/carrusel/carr (4).jpeg')"></div>
+
+  <div class="hero-overlay">
+    <h1>Resaltamos tu belleza natural</h1>
+    <p>Manicura · Pedicura · Maquillaje · Peinado</p>
+    <a href="login.html" class="btn-hero">Agendar cita</a>
+  </div>
+
+</section>
+
+<!-- ===== HISTORIA ===== -->
+<section class="about">
+  <div class="about-content">
+
+    <div class="about-text">
+      <h2>Salón de Belleza M&G</h2>
+      <p>
+        Nuestro salón nace en Benemérito de las Américas, Chiapas, como un sueño enfocado en resaltar
+        la belleza natural de cada mujer.
+      </p>
+      <p>
+        Iniciamos con un pequeño espacio y mucha ilusión, creciendo gracias a la confianza de
+        nuestras clientas y al compromiso con la calidad.
+      </p>
+      <p>
+        Hoy somos un salón que combina profesionalismo, calidez y pasión por el arte de la belleza.
+      </p>
+    </div>
+
+    <!-- ===== DOBLE IMAGEN ===== -->
+    <div class="about-image-box">
+      <img src="./assets/salon (1).jpeg" class="about-img-main" alt="Nuestro salón">
+      <img src="./assets/salon (2).jpeg" class="about-img-small" alt="Interior del salón">
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== EQUIPO ===== -->
+<section class="team">
+
+  <h2>Nuestro Equipo</h2>
+
+  <div class="team-grid">
+
+    <div class="team-card">
+      <img src="./assets/equipo (1).jpeg" alt="">
+      <h3>Angie Salazar</h3>
+      <p>Maquillista certificada</p>
+    </div>
+
+    <div class="team-card">
+      <img src="./assets/equipo (2).jpeg" alt="">
+      <h3>Montserrat Castro</h3>
+      <p>Manicurista certificada</p>
+    </div>
+
+    <div class="team-card">
+      <img src="./assets/equipo (4).jpeg" alt="">
+      <h3>Ericka Torrez</h3>
+      <p>Especialista en cabello</p>
+    </div>
+
+    <div class="team-card">
+      <img src="./assets/equipo (3).jpeg" alt="">
+      <h3>Ines Foster</h3>
+      <p>Especialista en belleza</p>
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+</div>
+
+<!-- ===== JS CARRUSEL ===== -->
+<script>
+const slides = document.querySelectorAll(".carousel-slide");
+let index = 0;
+
+setInterval(() => {
+  slides[index].classList.remove("active");
+  index = (index + 1) % slides.length;
+  slides[index].classList.add("active");
+}, 4000);
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

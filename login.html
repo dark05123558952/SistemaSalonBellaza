@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Iniciar sesión | Salón M&G</title>
+<link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+
+<div class="login-container">
+
+  <div class="login-card">
+
+    <div class="login-top">
+      <a href="index.html" class="btn-back">← Volver</a>
+    </div>
+
+    <img src="./assets/salon-logo.jpeg" class="login-logo">
+
+    <h2>Iniciar sesión</h2>
+    <p id="login-text">Tu espacio de belleza te espera</p>
+
+    <!-- LOGIN -->
+    <form id="loginForm" autocomplete="off">
+
+      <input type="text" name="usuario" placeholder="Usuario" autocomplete="off" required>
+
+      <div class="password-box">
+        <input id="loginPass" type="password" name="password" placeholder="Contraseña" autocomplete="new-password" required>
+        <span class="toggle-pass" onclick="togglePassword('loginPass', this)"></span>
+      </div>
+
+      <button type="submit">Ingresar</button>
+    </form>
+
+    <div class="login-links">
+      <a href="#"></a>
+      <a href="#" onclick="abrirRegistro()">Crear cuenta</a>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ================= MODAL REGISTRO ================= -->
+<div class="modal" id="modalRegistro">
+
+  <div class="modal-card">
+
+    <span class="close-modal" onclick="cerrarRegistro()">✕</span>
+
+    <h2>Crear cuenta</h2>
+    <p>Regístrate para agendar tus citas</p>
+
+    <!-- REGISTRO -->
+    <form id="registerForm" autocomplete="off">
+
+      <div class="row">
+        <input name="nombre" type="text" placeholder="Nombre" required>
+        <input name="apellido" type="text" placeholder="Apellido" required>
+      </div>
+
+      <input name="usuario" type="text" placeholder="Usuario" required>
+      <input name="correo" type="email" placeholder="Correo electrónico" required>
+
+      <div class="password-box">
+        <input id="regPass" name="password" type="password" placeholder="Contraseña" autocomplete="new-password" required>
+        <span class="toggle-pass" onclick="togglePassword('regPass', this)"></span>
+      </div>
+
+      <div class="password-box">
+        <input id="regConfirm" name="confirmar" type="password" placeholder="Confirmar contraseña" autocomplete="new-password" required>
+        <span class="toggle-pass" onclick="togglePassword('regConfirm', this)"></span>
+      </div>
+
+      <button type="submit">Registrar</button>
+
+    </form>
+
+  </div>
+
+</div>
+
+<script>
+/* TEXTO ROTATIVO */
+const textos = [
+  "Tu espacio de belleza te espera",
+  "Agenda tus citas fácilmente",
+  "Realza tu belleza con nosotros"
+];
+let i=0;
+setInterval(()=>{
+  document.getElementById("login-text").innerText = textos[i];
+  i=(i+1)%textos.length;
+},3000);
+
+/* MODAL */
+function abrirRegistro(){
+  document.getElementById("modalRegistro").classList.add("active");
+  document.getElementById("registerForm").reset();
+}
+
+function cerrarRegistro(){
+  document.getElementById("modalRegistro").classList.remove("active");
+  document.getElementById("registerForm").reset();
+}
+
+/* OJO */
+function togglePassword(id, el){
+  const input = document.getElementById(id);
+  if(input.type==="password"){
+    input.type="text";
+    el.classList.add("show");
+  }else{
+    input.type="password";
+    el.classList.remove("show");
+  }
+}
+
+/* ===== REGISTRO FUNCIONAL (NO TOCADO) ===== */
+document.getElementById("registerForm").addEventListener("submit",function(e){
+  e.preventDefault();
+
+  let form = new FormData(this);
+
+  if(form.get("password") !== form.get("confirmar")){
+    alert("Las contraseñas no coinciden");
+    return;
+  }
+
+  fetch("registro.php",{
+    method:"POST",
+    body:form
+  })
+  .then(r=>r.text())
+  .then(res=>{
+    res = res.trim();
+
+    if(res==="ok"){
+      alert("Registro exitoso");
+      cerrarRegistro();
+      this.reset();
+    }else if(res==="usuario_existe"){
+      alert("Ese usuario ya existe");
+    }else{
+      alert("Error al registrar");
+      console.log(res);
+    }
+  });
+});
+
+/* ===== LOGIN FUNCIONAL CON ROL ===== */
+document.getElementById("loginForm").addEventListener("submit",function(e){
+  e.preventDefault();
+
+  let form = new FormData(this);
+
+  fetch("login.php",{
+    method:"POST",
+    body:form
+  })
+  .then(r=>r.text())
+  .then(res=>{
+    res = res.trim();
+
+    if(res==="admin"){
+      window.location="panel_admin.php";
+    }
+    else if(res==="usuario"){
+      window.location="agendar_cita.php";
+    }
+    else{
+      alert("Usuario o contraseña incorrectos");
+    }
+  });
+});
+</script>
+</body>
+</html>

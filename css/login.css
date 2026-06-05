@@ -1,0 +1,215 @@
+*{
+  box-sizing:border-box;
+  font-family:'Montserrat',sans-serif;
+}
+
+body{
+  margin:0;
+  background:linear-gradient(135deg,#f8c6d0,#fff0f5);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* LOGIN */
+.login-container{
+  width:100%;
+  display:flex;
+  justify-content:center;
+  padding:1rem;
+}
+
+.login-card{
+  background:white;
+  max-width:420px;
+  width:100%;
+  padding:2.4rem;
+  border-radius:22px;
+  box-shadow:0 18px 35px rgba(0,0,0,.18);
+  text-align:center;
+}
+
+.login-top{
+  text-align:left;
+}
+
+.btn-back{
+  color:#e75480;
+  text-decoration:none;
+  font-weight:bold;
+  font-size:.85rem;
+}
+
+.login-logo{
+  width:90px;
+  margin:1rem 0;
+  border-radius:50%;
+  box-shadow:0 6px 12px rgba(0,0,0,.25);
+}
+
+.login-card h2{
+  color:#e75480;
+  font-weight:900;
+}
+
+.login-card p{
+  color:#5a2a3c;
+  margin-bottom:1.5rem;
+}
+
+.login-card input{
+  width:100%;
+  padding:12px;
+  border-radius:12px;
+  border:1px solid #ddd;
+  margin-bottom:1rem;
+}
+
+.login-card button{
+  width:100%;
+  background:#e75480;
+  color:white;
+  border:none;
+  padding:12px;
+  border-radius:30px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.login-links{
+  margin-top:1rem;
+}
+
+.login-links a{
+  color:#e75480;
+  display:block;
+  font-size:.85rem;
+  text-decoration:none;
+  margin-top:.3rem;
+}
+
+/* MODAL REGISTRO */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.6);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  opacity:0;
+  pointer-events:none;
+  transition:.3s;
+}
+
+.modal.active{
+  opacity:1;
+  pointer-events:auto;
+}
+
+.modal-card{
+  background:white;
+  max-width:460px;
+  width:90%;
+  padding:2.2rem;
+  border-radius:22px;
+  text-align:center;
+  position:relative;
+  animation:fadeIn .4s ease;
+}
+
+.close-modal{
+  position:absolute;
+  top:15px;
+  right:20px;
+  cursor:pointer;
+  font-size:1.3rem;
+  color:#e75480;
+}
+
+.modal-card h2{
+  color:#e75480;
+  font-weight:900;
+}
+
+.modal-card p{
+  color:#5a2a3c;
+  margin-bottom:1.2rem;
+}
+
+.modal-card input{
+  width:100%;
+  padding:11px;
+  border-radius:12px;
+  border:1px solid #ddd;
+  margin-bottom:.8rem;
+}
+
+.modal-card button{
+  width:100%;
+  background:#e75480;
+  color:white;
+  border:none;
+  padding:12px;
+  border-radius:30px;
+  font-weight:bold;
+}
+
+.row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:.7rem;
+}
+
+/* Autofill off */
+input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #fff inset !important;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:scale(.9);}
+  to{opacity:1; transform:scale(1);}
+}
+
+/* Password box */
+.password-box{
+  position:relative;
+}
+
+.password-box input{
+  padding-right:45px;
+}
+
+.toggle-pass{
+  position:absolute;
+  right:12px;
+  top:50%;
+  transform:translateY(-50%);
+  cursor:pointer;
+  font-size:1.1rem;
+  user-select:none;
+}
+
+/* Evitar autofill visual */
+input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #fff inset !important;
+  -webkit-text-fill-color: #000 !important;
+}
+
+/* Seguridad extra */
+input{
+  caret-color:#e75480;
+}
+/* ICONO OJO PROFESIONAL */
+.toggle-pass{
+  width:22px;
+  height:22px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23e75480' viewBox='0 0 24 24'%3E%3Cpath d='M12 5c-7 0-11 7-11 7s4 7 11 7 11-7 11-7-4-7-11-7zm0 12a5 5 0 1 1 0-10 5 5 0 0 1 0 10z'/%3E%3Ccircle cx='12' cy='12' r='2.5'/%3E%3C/svg%3E") no-repeat center;
+  background-size:20px;
+}
+
+/* cuando se muestra contraseña */
+.toggle-pass.show{
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23e75480' viewBox='0 0 24 24'%3E%3Cpath d='M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7zm10 4a4 4 0 1 0 0-8 4 4 0 0 0 0 8z'/%3E%3Cline x1='4' y1='20' x2='20' y2='4' stroke='%23e75480' stroke-width='2'/%3E%3C/svg%3E") no-repeat center;
+  background-size:20px;
+}

@@ -1,0 +1,191 @@
+/* ================= PANEL CITAS ADMIN - PASTEL ELEGANTE ================= */
+
+.admin-panel{
+  background:#fff5f8;
+  padding:2rem 2.4rem;
+  border-radius:22px;
+  box-shadow:0 12px 30px rgba(231,84,128,0.18);
+}
+
+/* ===== HEADER ===== */
+.admin-panel h2{
+  font-size:1.55rem;
+  font-weight:800;
+  color:#e75480;
+  margin:0;
+}
+
+/* Botón volver */
+.admin-panel .btn-secondary{
+  background:#f2a6b3;
+  border:none;
+  color:#5a2a3c;
+  border-radius:16px;
+  padding:6px 18px;
+  font-size:.8rem;
+  font-weight:600;
+}
+
+.admin-panel .btn-secondary:hover{
+  background:#e75480;
+  color:#fff;
+}
+
+/* ===== FILTROS ===== */
+.admin-panel .mb-3.d-flex{
+  background:#fde6ec;
+  padding:.6rem;
+  border-radius:18px;
+  gap:.45rem;
+}
+
+.admin-panel .mb-3 .btn{
+  border-radius:14px;
+  font-size:.72rem;
+  font-weight:600;
+  padding:6px 14px;
+}
+
+/* ===== TABLA ===== */
+.admin-panel table{
+  background:#ffffff;
+  border-radius:18px;
+  overflow:hidden;
+  border:none;
+  box-shadow:0 10px 26px rgba(0,0,0,0.06);
+}
+
+/* Encabezado */
+.admin-panel thead{
+  background:#f8c6d0;
+}
+
+.admin-panel thead th{
+  font-size:.7rem;
+  font-weight:700;
+  color:#5a2a3c;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  border:none;
+  padding:.85rem;
+}
+
+/* Celdas */
+.admin-panel tbody td{
+  font-size:.82rem;
+  color:#5a2a3c;
+  padding:.75rem;
+  border-color:#fde6ec;
+  vertical-align:middle;
+}
+
+/* Hover fila */
+.admin-panel tbody tr:hover{
+  background:#fff0f5;
+}
+
+/* ===== CLIENTE / FECHA UNA LÍNEA ===== */
+.text-nowrap{
+  white-space:nowrap;
+}
+
+/* ===== SERVICIOS COMO LISTA ===== */
+.admin-panel td ul{
+  margin:0;
+  padding-left:1.1rem;
+}
+
+.admin-panel td ul li{
+  font-size:.78rem;
+  line-height:1.3;
+  margin-bottom:3px;
+}
+
+/* ===== BADGES DE ESTADO ===== */
+.admin-panel .badge{
+  font-size:.68rem;
+  padding:6px 14px;
+  border-radius:18px;
+  font-weight:700;
+  letter-spacing:.04em;
+}
+
+/* Estados */
+.badge.bg-warning{
+  background:#ffe6a6 !important;
+  color:#6b4e00;
+}
+
+.badge.bg-success{
+  background:#3aa76d !important;
+}
+
+.badge.bg-danger{
+  background:#e05a67 !important;
+}
+
+.badge.bg-secondary{
+  background:#cfcfcf !important;
+  color:#555;
+}
+
+/* ===== ACCIONES ===== */
+.admin-panel td .btn{
+  border-radius:16px;
+  font-size:.7rem;
+  padding:6px 14px;
+  font-weight:600;
+}
+
+/* Aprobar */
+.admin-panel td .btn-success{
+  background:#3aa76d;
+  border:none;
+}
+
+.admin-panel td .btn-success:hover{
+  background:#2f8f5c;
+}
+
+/* Rechazar */
+.admin-panel td .btn-danger{
+  background:#e05a67;
+  border:none;
+}
+
+.admin-panel td .btn-danger:hover{
+  background:#c94b57;
+}
+
+/* Servicio realizado (AZUL SUAVE) */
+.admin-panel td .btn-outline-primary{
+  background:#eef4ff;
+  border:1px solid #7aa7ff;
+  color:#3b6fd8;
+}
+
+.admin-panel td .btn-outline-primary:hover{
+  background:#3b6fd8;
+  color:#fff;
+}
+
+/* Texto sin acciones */
+.admin-panel td span.text-muted{
+  font-size:.72rem;
+  color:#9a9a9a !important;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  .admin-panel{
+    padding:1.4rem;
+  }
+
+  .admin-panel h2{
+    font-size:1.35rem;
+  }
+
+  .admin-panel table{
+    font-size:.75rem;
+  }
+}

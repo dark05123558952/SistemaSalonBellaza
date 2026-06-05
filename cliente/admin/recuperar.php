@@ -1,0 +1,1 @@
+echo "Correo enviado (simulado)";

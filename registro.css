@@ -1,0 +1,137 @@
+/* RESET */
+*{
+  box-sizing:border-box;
+  font-family:'Montserrat',sans-serif;
+}
+
+body{
+  margin:0;
+  background:linear-gradient(135deg,#f8c6d0,#fff0f5);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* CONTENEDOR */
+.register-container{
+  width:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:1rem;
+}
+
+/* TARJETA */
+.register-card{
+  background:white;
+  width:100%;
+  max-width:460px;
+  padding:2.4rem;
+  border-radius:22px;
+  box-shadow:0 15px 30px rgba(0,0,0,.15);
+  text-align:center;
+  animation:fadeIn .6s ease;
+}
+
+/* BARRA SUPERIOR */
+.register-top{
+  text-align:left;
+  margin-bottom:1rem;
+}
+
+.btn-back{
+  color:#e75480;
+  font-size:.85rem;
+  font-weight:bold;
+  text-decoration:none;
+}
+
+.btn-back:hover{
+  text-decoration:underline;
+}
+
+/* LOGO */
+.register-logo{
+  width:90px;
+  margin-bottom:1rem;
+  border-radius:50%;
+  box-shadow:0 5px 10px rgba(0,0,0,.2);
+}
+
+/* TITULOS */
+.register-card h2{
+  color:#e75480;
+  font-weight:900;
+  margin-bottom:.3rem;
+}
+
+.register-card p{
+  color:#5a2a3c;
+  font-size:.9rem;
+  margin-bottom:1.6rem;
+}
+
+/* INPUTS */
+.register-card input{
+  width:100%;
+  padding:12px;
+  border-radius:12px;
+  border:1px solid #ddd;
+  margin-bottom:1rem;
+  font-size:.9rem;
+  transition:.3s;
+}
+
+.register-card input:focus{
+  outline:none;
+  border-color:#e75480;
+  box-shadow:0 0 0 2px rgba(231,84,128,.2);
+}
+
+/* BOTON */
+.register-card button{
+  width:100%;
+  background:#e75480;
+  color:white;
+  border:none;
+  padding:12px;
+  border-radius:30px;
+  font-weight:bold;
+  font-size:1rem;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.register-card button:hover{
+  background:#d6426c;
+  transform:translateY(-2px);
+  box-shadow:0 5px 10px rgba(0,0,0,.15);
+}
+
+/* LINKS */
+.register-links{
+  margin-top:1.2rem;
+}
+
+.register-links a{
+  color:#e75480;
+  font-size:.85rem;
+  text-decoration:none;
+  font-weight:500;
+}
+
+.register-links a:hover{
+  text-decoration:underline;
+}
+
+/* ANIMACION */
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* Quitar autocompletado visual */
+input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #fff inset !important;
+}
